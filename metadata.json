@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Om Sree Block \u0026 Flat Inventory",
+  "description": "Interactive floor-by-floor flat numbering matrix and RERA unit breakdown across Blocks A to K for Om Sree Prithvi (P02200005092).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

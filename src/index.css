@@ -1,0 +1,524 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    color-scheme: light;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle dark scrollbar for horizontal block grids on compact viewports */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080d17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .gsi-material-button {
+    user-select: none;
+    appearance: none;
+    background-color: #ffffff;
+    border: 1px solid #747775;
+    border-radius: 20px;
+    box-sizing: border-box;
+    color: #1f1f1f;
+    cursor: pointer;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    height: 40px;
+    letter-spacing: 0.25px;
+    outline: none;
+    overflow: hidden;
+    padding: 0 18px 0 14px;
+    position: relative;
+    text-align: center;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+  }
+
+  .gsi-material-button:hover:not(:disabled) {
+    background-color: #f8f9fa;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  }
+
+  .gsi-material-button:disabled {
+    cursor: default;
+    opacity: 0.65;
+  }
+
+  .gsi-material-button-content-wrapper {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 10px;
+    height: 100%;
+    justify-content: center;
+  }
+
+  .gsi-material-button-icon {
+    height: 20px;
+    width: 20px;
+    flex-shrink: 0;
+  }
+
+  .gsi-material-button-contents {
+    font-weight: 500;
+  }
+}
+
+/* ==========================================================================
+   Light Mode Theme Overrides (Dark mode stays untouched pixel-for-pixel)
+   ========================================================================== */
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Base body & page canvas */
+html.light body,
+html.light .bg-\[\#080D17\] {
+  background-color: #f3f6fa;
+  color: #0f172a;
+}
+
+html.light .bg-\[\#080D17\]\/95 {
+  background-color: rgba(243, 246, 250, 0.94);
+}
+
+/* Sidebar, cards, modals, dropdowns */
+html.light .bg-\[\#0B1220\],
+html.light .bg-\[\#0D1524\],
+html.light .bg-\[\#0E1625\] {
+  background-color: #ffffff;
+}
+
+html.light select option.bg-\[\#0D1524\] {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* Subtle recessed strips (table headers, footers, filter tracks, void slots) */
+html.light .bg-\[\#090F1A\],
+html.light .bg-\[\#0A101B\],
+html.light .bg-\[\#0A111D\] {
+  background-color: #f1f5f9;
+}
+
+/* Elevated controls & secondary buttons */
+html.light .bg-\[\#131F34\],
+html.light .bg-\[\#152035\],
+html.light .bg-\[\#17243C\],
+html.light .bg-\[\#18253C\],
+html.light .bg-\[\#1D2B44\] {
+  background-color: #e8eef6;
+}
+
+/* Active Auto-sync chip */
+html.light .bg-\[\#122638\] {
+  background-color: #e0f2fe;
+}
+
+/* Flat matrix tiles */
+html.light .bg-\[\#233148\] {
+  background-color: #e8eef6;
+}
+
+html.light .hover\:bg-\[\#2B3D59\]:hover {
+  background-color: #d9e4f2;
+}
+
+/* Live status flat tiles in light mode */
+html.light .bg-\[\#2C210F\] {
+  background-color: #fef3c7;
+  color: #78350f;
+}
+html.light .hover\:bg-\[\#3A2B13\]:hover {
+  background-color: #fde68a;
+}
+
+html.light .bg-\[\#0F2C22\] {
+  background-color: #d1fae5;
+  color: #064e3b;
+}
+html.light .hover\:bg-\[\#143B2D\]:hover {
+  background-color: #a7f3d0;
+}
+
+html.light .bg-\[\#0E273B\] {
+  background-color: #e0f2fe;
+  color: #0c4a6e;
+}
+html.light .hover\:bg-\[\#14354F\]:hover {
+  background-color: #bae6fd;
+}
+
+html.light .bg-\[\#32131E\] {
+  background-color: #ffe4e6;
+  color: #881337;
+}
+html.light .hover\:bg-\[\#421827\]:hover {
+  background-color: #fecdd3;
+}
+
+html.light .bg-\[\#09101C\] {
+  background-color: #f8fafc;
+}
+
+html.light .text-indigo-300 {
+  color: #4338ca;
+}
+html.light .text-purple-300 {
+  color: #7e22ce;
+}
+html.light .text-cyan-300 {
+  color: #0e7490;
+}
+html.light .text-orange-300 {
+  color: #c2410c;
+}
+html.light .text-blue-300 {
+  color: #1d4ed8;
+}
+
+/* Bar-in-Bar outer capsule */
+html.light .bg-\[\#0E263D\]\/85,
+html.light .bg-\[\#0F273E\] {
+  background-color: #e0f2fe;
+}
+
+html.light .bg-\[\#12324F\] {
+  background-color: #bae6fd;
+}
+
+/* RegisteredComboChart "Unit Not Ready" bar */
+html.light .bg-\[\#334155\] {
+  background-color: #cbd5e1;
+}
+
+html.light .hover\:bg-slate-500:hover {
+  background-color: #94a3b8;
+}
+
+/* Hover surface utilities */
+html.light .hover\:bg-\[\#111B2E\]:hover,
+html.light .hover\:bg-\[\#111C30\]:hover,
+html.light .hover\:bg-\[\#121D30\]:hover,
+html.light .hover\:bg-\[\#131F34\]:hover,
+html.light .hover\:bg-\[\#142036\]:hover,
+html.light .hover\:bg-\[\#172338\]:hover {
+  background-color: #f1f5f9;
+}
+
+html.light .hover\:bg-\[\#131E33\]\/60:hover,
+html.light .hover\:bg-\[\#131E33\]\/70:hover {
+  background-color: #f8fafc;
+}
+
+html.light .hover\:bg-\[\#1A2A46\]:hover,
+html.light .hover\:bg-\[\#1C2A45\]:hover,
+html.light .hover\:bg-\[\#1C2C49\]:hover,
+html.light .hover\:bg-\[\#1F3150\]:hover,
+html.light .hover\:bg-\[\#223454\]:hover {
+  background-color: #dbe4f0;
+}
+
+/* Modal / drawer backdrops */
+html.light .bg-black\/60 {
+  background-color: rgba(15, 23, 42, 0.4);
+}
+
+html.light .bg-black\/70 {
+  background-color: rgba(15, 23, 42, 0.48);
+}
+
+/* Borders & Dividers */
+html.light .border-\[\#141E30\],
+html.light .border-\[\#162033\],
+html.light .border-\[\#182338\],
+html.light .border-\[\#182438\],
+html.light .border-\[\#1A253A\],
+html.light .border-\[\#1A253A\]\/80,
+html.light .border-\[\#1E2B42\] {
+  border-color: #e2e8f0;
+}
+
+html.light .border-\[\#1A253A\]\/70 {
+  border-color: rgba(203, 213, 225, 0.85);
+}
+
+html.light .border-\[\#1A253A\]\/50 {
+  border-color: rgba(203, 213, 225, 0.65);
+}
+
+html.light .border-\[\#22314D\],
+html.light .border-\[\#24334D\],
+html.light .border-\[\#243452\],
+html.light .border-\[\#273856\],
+html.light .border-\[\#2A3D61\],
+html.light .border-\[\#2C3F60\],
+html.light .border-\[\#2C4064\] {
+  border-color: #cbd5e1;
+}
+
+html.light .border-\[\#384D70\],
+html.light .border-\[\#384D70\]\/85 {
+  border-color: #b6c5da;
+}
+
+html.light .border-slate-700 {
+  border-color: #94a3b8;
+}
+
+html.light .hover\:border-\[\#2C3F60\]:hover,
+html.light .hover\:border-\[\#2E4266\]:hover,
+html.light .hover\:border-\[\#4B6691\]:hover {
+  border-color: #94a3b8;
+}
+
+html.light .hover\:border-slate-500:hover {
+  border-color: #64748b;
+}
+
+html.light .divide-\[\#162033\] > :not(:last-child) {
+  border-color: #e2e8f0;
+}
+
+/* Sky / Emerald / Amber / Rose borders on light backgrounds */
+html.light .border-sky-400\/70,
+html.light .border-sky-400\/80,
+html.light .border-sky-500\/40 {
+  border-color: #0284c7;
+}
+
+html.light .border-sky-300 {
+  border-color: #0369a1;
+}
+
+html.light .border-amber-400\/40,
+html.light .border-amber-400\/50,
+html.light .border-amber-400\/70,
+html.light .border-amber-500\/30 {
+  border-color: rgba(217, 119, 6, 0.55);
+}
+
+html.light .hover\:border-amber-400\/50:hover {
+  border-color: #d97706;
+}
+
+html.light .hover\:border-sky-400\/50:hover {
+  border-color: #0284c7;
+}
+
+html.light .hover\:border-emerald-400\/50:hover {
+  border-color: #059669;
+}
+
+html.light .border-rose-500\/35,
+html.light .border-rose-500\/50 {
+  border-color: rgba(225, 29, 72, 0.45);
+}
+
+html.light .hover\:border-rose-500\/50:hover {
+  border-color: #e11d48;
+}
+
+/* Selected ring inside flat matrix */
+html.light .ring-white {
+  --tw-ring-color: #0f172a;
+}
+
+/* Primary & neutral text colors (preserving white text inside solid colored buttons/bars!) */
+html.light .text-white:not(.bg-blue-600):not(.keep-white),
+html.light .text-slate-50,
+html.light .text-slate-100 {
+  color: #0f172a;
+}
+
+html.light .bg-blue-600 .text-white,
+html.light .bg-blue-600.text-white,
+html.light .keep-white,
+html.light .bg-emerald-600 .keep-white,
+html.light .bg-sky-600 .keep-white,
+html.light .bg-indigo-600 .keep-white {
+  color: #ffffff;
+}
+
+html.light .text-slate-200 {
+  color: #1e293b;
+}
+
+html.light .text-slate-300 {
+  color: #334155;
+}
+
+html.light .text-slate-300\/85 {
+  color: rgba(51, 65, 85, 0.85);
+}
+
+html.light .text-slate-400 {
+  color: #475569;
+}
+
+html.light .text-slate-500 {
+  color: #64748b;
+}
+
+html.light .text-slate-600 {
+  color: #94a3b8;
+}
+
+/* Hover text utilities */
+html.light .hover\:text-white:hover,
+html.light .hover\:text-slate-100:hover,
+html.light .hover\:text-slate-200:hover {
+  color: #0f172a;
+}
+
+html.light .disabled\:hover\:text-slate-400:disabled:hover {
+  color: #475569;
+}
+
+html.light .disabled\:text-slate-600:disabled {
+  color: #94a3b8;
+}
+
+/* Semantic accent text colors with accessible contrast on white */
+html.light .text-emerald-300,
+html.light .text-emerald-300\/90,
+html.light .text-emerald-400 {
+  color: #047857;
+}
+
+html.light .text-amber-200,
+html.light .text-amber-300,
+html.light .text-amber-300\/90,
+html.light .text-amber-400 {
+  color: #b45309;
+}
+
+html.light .text-sky-200,
+html.light .text-sky-300,
+html.light .text-sky-400 {
+  color: #0369a1;
+}
+
+html.light .text-rose-200,
+html.light .text-rose-300,
+html.light .text-rose-400,
+html.light .hover\:text-rose-200:hover {
+  color: #be123c;
+}
+
+/* Crisp SVG balance curves in RegisteredComboChart for light backgrounds */
+html.light svg polyline[stroke="#F59E0B"],
+html.light svg polyline[stroke="#FBBF24"] {
+  stroke: #d97706;
+}
+
+html.light svg polyline[stroke="#38BDF8"] {
+  stroke: #0284c7;
+}
+
+html.light svg polyline[stroke="#FB7185"] {
+  stroke: #e11d48;
+}
+
+html.light svg polyline[stroke="#A78BFA"] {
+  stroke: #7c3aed;
+}
+
+html.light svg line[stroke="#1E2B42"] {
+  stroke: #e2e8f0;
+}
+
+html.light svg line[stroke="#334155"] {
+  stroke: #94a3b8;
+}
+
+html.light svg line[stroke="#475569"] {
+  stroke: #64748b;
+}
+
+html.light svg polyline[stroke="#7C3AED"] {
+  stroke: #5b21b6;
+}
+
+html.light svg polyline[stroke="#E11D48"] {
+  stroke: #9f1239;
+}
+
+html.light svg polyline[stroke="#0284C7"] {
+  stroke: #0369a1;
+}
+
+html.light svg path[stroke="#0D1524"] {
+  stroke: #ffffff;
+}
+
+html.light svg text[fill="#CBD5E1"] {
+  fill: #1e293b;
+}
+
+html.light svg text[fill="#E2E8F0"] {
+  fill: #0f172a;
+}
+
+/* Soft elevation for cards, modals, tooltips, and dropdown menus in light mode */
+html.light .bg-\[\#080D17\].shadow-xl {
+  background-color: #ffffff;
+}
+
+html.light section.bg-\[\#0D1524\],
+html.light aside.bg-\[\#0B1220\],
+html.light div.bg-\[\#0D1524\].border.rounded-xl {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
